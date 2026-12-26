@@ -2435,7 +2435,7 @@ footer::before {
 .pw-toggle:hover { color: var(--green); }
 
 /* ── SPA transition ── */
-#spa-main { will-change: opacity; }
+/* no will-change/transform on #spa-main: it traps the fixed lightbox */
 
 /* ── Polaroid photo strip ── */
 .polaroid-strip {
@@ -2494,3 +2494,6 @@ footer::before {
   .polaroid { width: 118px; }
   .polaroid-1, .polaroid-2, .polaroid-3 { margin: 0; transform: rotate(0deg) !important; }
 }
+
+/* short landscape screens: keep the caption clear of the Back button */
+@media (max-height: 500px) and (min-width: 600px) { .lightbox-caption { padding: 0 130px; } }

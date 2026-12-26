@@ -78,7 +78,7 @@ const Progress = (function() {
     if (!mobileNav || !footer) return null;
     const wrap = document.createElement('div');
     wrap.id = MAIN_ID;
-    wrap.style.cssText = 'opacity:1;transform:translateY(0);transition:opacity 0.25s cubic-bezier(0.4,0,0.2,1),transform 0.25s cubic-bezier(0.4,0,0.2,1);';
+    wrap.style.cssText = 'opacity:1;transform:none;transition:opacity 0.25s cubic-bezier(0.4,0,0.2,1),transform 0.25s cubic-bezier(0.4,0,0.2,1);';
     const nodes = [];
     let cur = mobileNav.nextSibling;
     while (cur && cur !== footer) { nodes.push(cur); cur = cur.nextSibling; }
@@ -164,7 +164,7 @@ const Progress = (function() {
 
       main.style.transition = 'opacity 0.35s cubic-bezier(0.4,0,0.2,1),transform 0.35s cubic-bezier(0.4,0,0.2,1)';
       main.style.opacity = '1';
-      main.style.transform = 'translateY(0)';
+      main.style.transform = 'none';
 
       Progress.done();
       initPageFeatures();
@@ -426,11 +426,8 @@ const galleryOrder = [
   { id: 'wash4vid', src: 'assets/images/wash4.mp4', title: 'Teen Hygiene Leaders: Adolescents model proper handwashing for younger students, becoming peer educators in health and sanitation across Homabay schools.' },
   { id: 'kmvid', src: 'assets/images/km.mp4', title: 'Kid Mentorship Celebrations: Children are recognized for achievements, their big smiles reflecting the confidence built through DESHAFO\'s mentorship programs.' },
   { id: 'wsvid', src: 'assets/images/ws.mp4', title: 'Water Project Finishing Touches: Community members add final details to a new water supply system that will provide clean, reliable water for years to come at DESHAFO.' },
-  { id: 'ws2vid', src: 'assets/images/ws2.mp4', title: 'Borehole Drilling in Progress: A drilling rig penetrates dry earth, promising transformative access to groundwater for the school and surrounding villages in Homabay County.' },
-  { id: 'ficvid', src: 'assets/images/fic.mp4', title: 'Pupils First in Command: Students take leadership roles in school activities, building confidence and responsibility through DESHAFO\'s empowerment programs.' },
   { id: 'pwdvid', src: 'assets/images/PWD.mp4', title: 'Inclusion Matters: A dedicated teacher advocates for learners with disabilities, ensuring accessible education and equal opportunity for every child at DESHAFO.' },
   { id: 'ecdvid', src: 'assets/images/ECD.mp4', title: 'ECD Graduation Ceremony 2025: Young graduates don caps and gowns, marking a milestone in early childhood education and setting the stage for lifelong learning at DESHAFO.' },
-  { id: 'sfvid', src: 'assets/images/sf.mp4', title: 'School Farm Cultivation: Tending crops and livestock, students learn agricultural science while supplying fresh produce for school meals and community markets at DESHAFO.' }
 ];
 
 let currentLbIndex = 0;
