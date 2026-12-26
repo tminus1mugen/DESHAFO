@@ -1703,13 +1703,20 @@ footer::before {
   justify-content: center;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  visibility: hidden; /* keeps the closed viewer's buttons out of the Tab order */
+  transition: opacity 0.3s ease, visibility 0s 0.3s;
 }
 
 .lightbox.open {
   opacity: 1;
   pointer-events: all;
+  visibility: visible;
+  transition: opacity 0.3s ease;
 }
+
+/* must not animate visibility, or the Back button cannot take focus on open */
+.lightbox .lightbox-close,
+.lightbox .lightbox-nav { transition-property: background-color, color, transform; }
 
 .lightbox-close {
   position: absolute;
@@ -2495,5 +2502,15 @@ footer::before {
   .polaroid-1, .polaroid-2, .polaroid-3 { margin: 0; transform: rotate(0deg) !important; }
 }
 
-/* short landscape screens: keep the caption clear of the Back button */
-@media (max-height: 500px) and (min-width: 600px) { .lightbox-caption { padding: 0 130px; } }
+/* viewer always fits the screen: a bottom row is reserved for Back, the media shrinks, long captions scroll */
+.lightbox { padding: 8px 0 76px; }
+.lightbox .lightbox-inner { display: flex; flex-direction: column; align-items: center; max-height: 100%; min-height: 0; }
+.lightbox .lightbox-img,
+.lightbox .lightbox-video { flex: 0 1 auto; min-height: 0; object-fit: contain; }
+.lightbox .lightbox-caption { flex: 0 0 auto; max-height: 22vh; overflow-y: auto; }
+
+@media (max-height: 500px) {
+  .lightbox { padding-bottom: 58px; }
+  .lightbox .lightbox-close { bottom: 8px; padding-top: 7px; padding-bottom: 7px; }
+  .lightbox .lightbox-caption { margin-top: 6px; font-size: 0.85rem; max-height: 3.2em; }
+}

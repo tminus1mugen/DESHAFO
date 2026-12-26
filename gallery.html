@@ -618,7 +618,6 @@
           </div>
           -->
         </div>
-          </div>
           <div style="text-align:center;margin-top:64px;" class="reveal">
         <p style="font-size:1.1rem;color:var(--text-muted);margin-bottom:24px;">These moments are made possible by generous supporters like you.</p>
         <a href="donations.html" class="btn btn-gold">Help Create More Moments →</a>
@@ -629,8 +628,8 @@
   <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox">
     <button class="lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-arrow-left"></i> Back</button>
-    <button class="lightbox-nav lightbox-prev" onclick="event.stopPropagation(); navigateLightbox(-1)"><i class="fa-solid fa-chevron-left"></i></button>
-    <button class="lightbox-nav lightbox-next" onclick="event.stopPropagation(); navigateLightbox(1)"><i class="fa-solid fa-chevron-right"></i></button>
+    <button class="lightbox-nav lightbox-prev" aria-label="Previous" onclick="event.stopPropagation(); navigateLightbox(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="lightbox-nav lightbox-next" aria-label="Next" onclick="event.stopPropagation(); navigateLightbox(1)"><i class="fa-solid fa-chevron-right"></i></button>
     <div class="lightbox-inner">
     </div>
   </div>

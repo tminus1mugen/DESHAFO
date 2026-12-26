@@ -115,6 +115,7 @@ const Progress = (function() {
     const main = document.getElementById(MAIN_ID);
     if (!main) return;
 
+    window.closeLightbox(); // browser Back while the viewer is open
     Progress.start();
 
     // Fade out + slide down slightly
@@ -143,6 +144,7 @@ const Progress = (function() {
         });
       }
 
+      window.closeLightbox(); // it may have been reopened while the page was loading
       main.innerHTML = '';
       if (frag) main.appendChild(frag);
       document.title = title;
@@ -431,6 +433,8 @@ const galleryOrder = [
 ];
 
 let currentLbIndex = 0;
+let lbOpener = null;   // element to hand focus back to
+let lbInerted = [];    // page content switched off while the viewer is open
 
 window.openLightbox = function(id, title) {
   const lb = document.getElementById('lightbox');
@@ -462,7 +466,7 @@ window.openLightbox = function(id, title) {
       'max-width:' + (isMobile ? '92vw' : '1100px'),
       'height:' + (isMobile ? '62vh' : '70vh'),
       'max-height:' + (isMobile ? '62vh' : '70vh'),
-      'min-height:240px',
+      'min-height:0',
       'background:#000',
       'object-fit:contain',
       'border-radius:8px',
@@ -480,11 +484,28 @@ window.openLightbox = function(id, title) {
 
   const caption = document.createElement('div');
   caption.className = 'lightbox-caption';
+  caption.tabIndex = 0; // long captions scroll, so keyboards must be able to reach them
   caption.innerText = title;
   inner.appendChild(caption);
 
+  const wasOpen = lb.classList.contains('open');
   lb.classList.add('open');
   document.body.style.overflow = 'hidden';
+
+  if (!wasOpen) {
+    lbOpener = document.activeElement;
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Media viewer');
+    // inert every sibling of the viewer and of its ancestors, so focus cannot leave it
+    for (let el = lb; el !== document.body; el = el.parentElement) {
+      for (const sib of el.parentElement.children) {
+        if (sib !== el && !sib.inert) { sib.inert = true; lbInerted.push(sib); }
+      }
+    }
+  }
+  // the focused video is removed when stepping to another item, so refocus then too
+  if (!wasOpen || !lb.contains(document.activeElement)) lb.querySelector('.lightbox-close').focus();
 };
 
 window.closeLightbox = function() {
@@ -495,6 +516,11 @@ window.closeLightbox = function() {
     const inner = document.querySelector('.lightbox-inner');
     if (inner) inner.innerHTML = ''; // Stop video playing when closed
   }
+  // outside the block above: the page must be released even if the viewer is gone
+  lbInerted.forEach(el => { el.inert = false; });
+  lbInerted = [];
+  if (lbOpener && lbOpener.isConnected) lbOpener.focus({ preventScroll: true });
+  lbOpener = null;
 };
 
 document.addEventListener('click', function(e) {
